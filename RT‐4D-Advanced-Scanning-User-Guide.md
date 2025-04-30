@@ -104,6 +104,7 @@ This configuration will pause on any signal and wait a full 30 seconds after tra
 - **Identifying Digital Signals**: Even though this is an analog scanner, you can identify digital modes (DMR, etc.) by their distinctive sound pattern
 - **Dynamic Control**: Use Up/Down arrows to skip frequencies that have interference or uninteresting transmissions
 - **Balancing Timers**: If you find you're missing parts of conversations, increase your Continue time; if you're getting stuck on beacons or interference, decrease your Dwell time
+- **Quick DMR Identification with Side Keys**: Assign the ANA/DMR mode switch and Time Slot (TS) switch to side buttons. When scanning in analog mode and you encounter a DMR signal, you can press PTT, then quickly toggle Side Key 1 and Side Key 2 to test for audio on both time slots. This helps determine the correct DMR slot without changing scan settings.
 
 ---
 
