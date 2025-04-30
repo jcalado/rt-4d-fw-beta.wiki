@@ -17,8 +17,6 @@ A central location for advanced and experimental settings not found in the origi
 **Key Options:**
 - **TX Backlight:** Turns off the screen backlight automatically after 5 seconds of transmitting.
 - **Voltage Show:** Displays battery voltage numerically instead of using a graphical meter.
-- **Scan Range LO/HI:** Define custom frequency ranges for scanning.
-- **DMR Scan Speed:** Manually adjust DMR scan timing (default 200ms; can reduce to 400ms, not recommended).
 - **Pre-TOT Warning:** Audible alert before TOT (Time-Out Timer) expiration.
 - **Live CTCSS Scanner:** Scans live CTCSS/DCS tones on a signal.
 
@@ -55,7 +53,7 @@ No visible indication; changes did not reflect reliably on the UI.
 - **PTT:** Exits spectrum mode and sets frequency to the one under the cursor.
 - **Up/Down:** Skips “stuck” RX frequencies.
 - **Long Up/Down:** Moves the cursor faster.
-- **Side Key 1:** Add/remove frequencies from a temporary blacklist.
+- **Side Key 1:** Long press to completely clear the blacklist.
 - **Exit Spectrum:** Clears the blacklist automatically.
 
 **Thresholds:**
