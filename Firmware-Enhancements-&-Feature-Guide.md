@@ -18,7 +18,7 @@ A central location for advanced and experimental settings not found in the origi
 - **TX Backlight:** Turns off the screen backlight automatically after 5 seconds of transmitting.
 - **Voltage Show:** Displays battery voltage numerically instead of using a graphical meter.
 - **Pre-TOT Warning:** Audible alert before TOT (Time-Out Timer) expiration.
-- **Live CTCSS Scanner:** Scans live CTCSS/DCS tones on a signal.
+- **Live CTCSS Scanner:** Scans live CTCSS tones on a signal.
 
 ---
 
