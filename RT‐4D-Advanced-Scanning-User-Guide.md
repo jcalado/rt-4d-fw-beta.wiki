@@ -42,7 +42,7 @@ graph TB
     C -->|Timer expires| A
     C -->|Signal returns| B
     D -->|Timer expires| A
-    B -->|User presses key| E[Stop scanning\nGo to return channel]
+    B -->|User presses key| E[Stop scanning / Go to return channel]
 ```
 
 ## 🎮 User Controls During Scanning
