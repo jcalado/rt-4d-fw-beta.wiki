@@ -90,7 +90,7 @@ No visible indication; changes did not reflect reliably on the UI.
 
 ### 🔍 Scanner Enhancements
 
-- **New "Scan Continue" behavior:** Sets how long the scanner waits after signal loss before continuing.
+- **New "Scan Continue" behavior:** Sets how long the scanner waits after signal loss before continuing. `0` for infinite.
 - **"Scan Dwell":** Controls how long RX stays on an active frequency before continuing scan.
   - `0` dwell = RX continues until signal loss.
   - Key press (Up/Down) skips.
