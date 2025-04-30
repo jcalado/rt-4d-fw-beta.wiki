@@ -11,7 +11,6 @@ The RT-4D firmware beta introduces a sophisticated hybrid scanning system that s
 | **Scan Dwell** | Max time on active frequency | 0-30+ sec | Set to 0 for infinite dwell (never time out) |
 | **Scan End** | Stop completely on signal | On/Off | "On" stops scanning on first detected signal |
 | **Scan Return** | Where to go when scan stops | Original/Current CH | Determines which channel is active after stopping |
-| **Save Mode** | Power saving feature | Off, 1:1, 1:2, etc. | Can impact scan sensitivity |
 
 ## 🔍 Scanning Behavior
 
@@ -71,7 +70,6 @@ Scan Duration: 200ms
 Scan Continue: 10
 Scan Dwell: 5
 Scan End: Off
-Save Mode: Off
 Scan Return: Current CH
 ```
 
@@ -84,7 +82,6 @@ Scan Duration: 50ms
 Scan Continue: 5
 Scan Dwell: 2
 Scan End: Off
-Save Mode: 1:2
 Scan Return: Current CH
 ```
 
@@ -97,7 +94,6 @@ Scan Duration: 200ms
 Scan Continue: 30
 Scan Dwell: 0
 Scan End: Off
-Save Mode: Off
 Scan Return: Original CH
 ```
 
@@ -107,7 +103,6 @@ This configuration will pause on any signal and wait a full 30 seconds after tra
 
 - **Identifying Digital Signals**: Even though this is an analog scanner, you can identify digital modes (DMR, etc.) by their distinctive sound pattern
 - **Dynamic Control**: Use Up/Down arrows to skip frequencies that have interference or uninteresting transmissions
-- **Power Saving vs. Sensitivity**: Save Mode affects battery life but can reduce scanning sensitivity - adjust based on your needs
 - **Balancing Timers**: If you find you're missing parts of conversations, increase your Continue time; if you're getting stuck on beacons or interference, decrease your Dwell time
 
 ---
