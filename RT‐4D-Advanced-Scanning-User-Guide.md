@@ -28,7 +28,7 @@ The advanced scanning functionality uses two independent timers to determine whe
 2. **Continuous Signal Timer (Scan Dwell)**
    - Starts counting when a signal is detected
    - Pauses when signal disappears
-   - Resumes from where it left off when signal reappears
+   - Restarts when signal reappears
    - When timer expires, scanning resumes regardless of signal presence
    - Used to prevent getting stuck on continuous transmissions
 
