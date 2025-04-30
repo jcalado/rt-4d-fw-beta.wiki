@@ -75,7 +75,7 @@ No visible indication; changes did not reflect reliably on the UI.
 ### 🔢 Numeric Navigation
 
 **Improved Usability:**
-- In select lists (Zone, Channel, Key), you can jump by typing a number and pressing `Menu`.
+- In most screens, you can jump by typing a number and pressing `Menu`.
 - The red key erases the last digit entered.
 
 ---
