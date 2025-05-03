@@ -45,7 +45,7 @@ No visible indication; changes did not reflect reliably on the UI.
 
 **New Behaviors:**
 - Frequency offset is now preserved when tuning by keys or scanning.
-- Modulation type (FM/AM) is retained unless switching to Airband, which forces AM.
+- Modulation type (FM/AM) is retained.
 - You can now enter a full frequency or channel number by key input (e.g., typing `33` jumps to `0033`).
 - Red key deletes the last entered digit while editing frequency.
 
@@ -161,7 +161,6 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 
 ## ⚠️ Notes & Known Limitations
 
--   Some features like DMR dual TS in promiscuous scan are not available due to base firmware restrictions.
 -   Scan speeds below 200ms may reduce detection sensitivity due to RFI from screen redraws.
 -   If using Radtel CPS software, switching zones may reset channel B's state (behavior might vary depending on CPS version and firmware interaction).
 -   Beta 32 does *not* include the official v3.15 spectrum updates or the green LED DMR activity indicator.
