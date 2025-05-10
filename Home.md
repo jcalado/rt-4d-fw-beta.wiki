@@ -10,4 +10,4 @@
 ### Official RT-4D manual from Radtel
 
 [https://cdn.shopify.com/s/files/1/0564/8855/8800/files/RT-4D_EN.pdf](https://cdn.shopify.com/s/files/1/0564/8855/8800/files/RT-4D_EN.pdf)
-
+[https://cdn.shopify.com/s/files/1/0564/8855/8800/files/user_manual.rar](https://cdn.shopify.com/s/files/1/0564/8855/8800/files/user_manual.rar)
