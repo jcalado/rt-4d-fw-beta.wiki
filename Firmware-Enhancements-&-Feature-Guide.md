@@ -2,12 +2,15 @@
 
 This page documents new features, improvements, and behavioral changes introduced in the **custom beta firmware** compared to the official Radtel firmware. Use this as a reference to understand how to access or benefit from the latest capabilities.
 
-**🚨 IMPORTANT BETA 32 UPDATE NOTICE (Based on Official v3.15): 🚨**
+**🚨 IMPORTANT BETA 34 UPDATE NOTICE (Based on Official v3.16): 🚨**
 
-*   **BACKUP REQUIRED:** If you are coming from a firmware version *before* official Radtel v3.15 **AND** you have **NOT** used Radtel CPS v1.22 or higher yet, **YOU MUST BACKUP YOUR SETTINGS (Codeplug) USING Radtel CPS v1.21 *BEFORE* FLASHING BETA 32.**
-*   **v3.15 Base:** Beta 32 uses the official Radtel v3.15 firmware as its base. This introduces significant changes, notably the expansion of RX Group Lists from 16 contacts to 128. **Failure to follow Radtel's recommended codeplug update procedure when moving to a v3.15 base (official or beta) can lead to data corruption, especially in RX groups.** Consult Radtel's instructions for migrating your codeplug to the v3.15 structure using CPS v1.22+.
-*   **Direct Flash from Official 3.15:** If you have already successfully updated to *official* Radtel v3.15 and are using it without issues, you can flash Beta 32 directly.
-*   **Missing Official Features:** Note that Beta 32 does *not* yet include all features from the official v3.15 release. Specifically, the official v3.15 spectrum updates and the "green LED on DMR activity" feature are **not present** in this beta version.
+*   **PRIOR UPDATE RECOMMENDED:** Beta 34 assumes you have previously upgraded to either a custom beta firmware version Beta 32 or newer, OR official Radtel firmware v3.15 or newer. If you are coming from a firmware version *before* official Radtel v3.15 (and have not used Radtel CPS v1.22+), please refer to the Beta 32 update notice regarding initial codeplug backup and migration to the v3.15+ structure (details typically found with previous beta release notes).
+*   **v3.16 Base:** Beta 34 uses the official Radtel v3.16 firmware as its base. This means it inherits changes from v3.15 (e.g., RX Group Lists expanded to 128 contacts) and v3.16. **Failure to follow Radtel's recommended codeplug update procedure when moving to a v3.15+ base (official or beta) can lead to data corruption, especially in RX groups.** Consult Radtel's instructions for migrating your codeplug.
+*   **Direct Flash from Beta 32+/Official 3.15+:** If you have already successfully updated to *official* Radtel v3.15/v3.16 or a custom beta firmware (Beta 32 or newer) and are using it without issues, you can flash Beta 34 directly.
+*   **Excluded Official v3.16 Features:** Beta 34 selectively incorporates features from the official v3.16 base. The following official v3.16 features are **intentionally excluded** from this beta due to issues or undesirable behavior in their official implementation:
+    *   The "Carrier LED" feature (reported as buggy, e.g., latches on Tier 3 data transmissions).
+    *   Certain DMR logic changes introduced in official v3.16 (these were found to make DMR scanning significantly less effective and increase latency for receiving calls).
+*   **Features from v3.15:** If you are tracking features from official v3.15, note that their inclusion in Beta 34 depends on their status in the v3.16 base and whether they were part of the excluded logic above. See "Notes & Known Limitations" for any carried-over missing features from previous official versions.
 
 ---
 
@@ -26,6 +29,7 @@ A central location for advanced and experimental settings not found in the origi
 - **Voltage Show:** Displays battery voltage numerically instead of using a graphical meter.
 - **Pre-TOT Warning:** Audible alert before TOT (Time-Out Timer) expiration.
 - **Live CTCSS Scanner:** Scans live CTCSS tones on a signal.
+- **DMR Scan Speed 06 (Beta 34+):** Reintroduces configurable DMR scan speed. The official firmware often defaults to 400ms; this setting allows adjustment, potentially for faster DMR scanning if desired.
 
 ---
 
@@ -68,7 +72,7 @@ No visible indication; changes did not reflect reliably on the UI.
 
 ---
 
-### ⚡ 5. New Hotkey Options (Beta 32+)
+### ⚡ 5. New Programmable Key Functions (Beta 32+)
 
 **Purpose:**
 Assign new functions to programmable keys via the radio menu (`Settings` -> `Key Function`) or CPS.
@@ -77,6 +81,38 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 - **Next Zone:** Activates the next programmed zone that contains channels. Useful for quickly cycling through zones.
 - **Send DTMF:** Opens the "DTMF Select" menu, allowing you to choose one of the 16 pre-programmed DTMF strings for transmission.
     - **Quick Transmit:** While in the "DTMF Select" menu, press the **Green Key** to immediately transmit the highlighted DTMF string.
+
+---
+
+### 📡 6. Frequency Monitor (Beta 34+)
+
+**Purpose:**
+A powerful, autonomous frequency capture tool, building upon the concept of "Frequency Detect." Assign "Frequency Monitor" to a programmable key to use it.
+
+**Access:**
+Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function`.
+
+**Operation:**
+- **Exiting & Tuning:**
+    - **Menu Key:** Exits the monitor and tunes the VFO to the *last detected* frequency.
+    - **Red Key:** Exits the monitor.
+    - **Long Press Red Key:** Force exits the monitor from any screen/mode within this feature.
+- **Scanning Control:**
+    - **`*` Key:** Changes the time spent on each frequency before moving to the next (dwell time).
+    - **`#` Key:** Toggles between broad band scans: 136-174 MHz and 400-480 MHz.
+    - **Long Press `#` Key:** Selects narrower band segments for more focused scanning.
+- **Captured Frequency List:**
+    - **Green Key:** Opens the list of captured frequencies, showing a count of occurrences for each.
+        - **In List - Green Key:** Toggles the display for selected entry between frequency and detected subtone (CTCSS/DCS).
+        - **In List - Menu Key:** Selects the highlighted frequency, exits the monitor, and tunes the VFO to it.
+        - **In List - Red Key:** Exits the captured frequency list (may return to monitor or main screen depending on prior state).
+        - **In List - `*` Key:** Refreshes the list with any newly captured frequencies since it was last opened.
+        - **In List - Long Press Side Key 1:** Deletes the highlighted frequency from the captured list.
+        - **In List - Long Press Side Key 2:** Deletes *all* frequencies from the captured list.
+- **Safeguards:**
+    - **PTT Button:** Transmitting is prevented while the Frequency Monitor is active to avoid accidental cancellation.
+    - **Long Press `*` Key:** Enables the key lock to prevent accidental key presses from interrupting the monitor.
+- **Data Saving:** The list of captured frequencies is saved to persistent memory (SPI flash) only when you exit the Frequency Monitor feature normally (e.g., via Menu key or Red key, not via a force exit or power cycle during operation).
 
 ---
 
@@ -104,6 +140,7 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 - Several fixes for SMS sending and receiving bugs.
 - Call logs now show both `From` and `To` IDs (useful for promiscuous mode).
 - Promiscuous DMR IDs now properly appear in the call log.
+- **Call Log Display Toggle (Beta 34+):** While viewing the Call Log, press the **`*` Key** to switch the display for the selected entry between its DMR ID and the associated Callsign (if found in your contacts).
 
 ---
 
@@ -128,12 +165,13 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 ### ⌨️ Key Behavior Changes (Beta 32+)
 
 -   **Green Key Long Press:** The Green Key Long Press function now inherits all assignable actions available to other programmable keys (Side Keys, P1/P2 if applicable).
-    -   **⚠️ ACTION REQUIRED:** You **MUST REBIND** the Green Key Long Press function via the radio menu (`Settings` -> `Key Function`) after installing Beta 32. The previous setting value will now correspond to a *different* function, so reset it to your desired action.
+    -   **⚠️ ACTION REQUIRED (If upgrading from pre-Beta 32):** You **MUST REBIND** the Green Key Long Press function via the radio menu (`Settings` -> `Key Function`) after installing Beta 32 or newer for the first time. The previous setting value will now correspond to a *different* function, so reset it to your desired action.
 -   **Menu Key in DMR Dial:** When on the DMR Dial screen (manual TG/PC entry), pressing the **Menu key** now acts as a quick confirmation/initiation key, similar to pressing PTT, without needing to reach for the PTT button.
+-   **PTT Behavior Outside Main Screen (Beta 34+):** Improved handling of the PTT key when used outside the main operating screen (e.g., in menus). It now more consistently respects the "Main PTT TX" and "Secondary PTT" settings configured in the CPS/radio menu for transmit VFO selection.
 
 ---
 
-###  ZONE Zone Editing Improvements (Beta 32+)
+### Zone Editing Improvements (Beta 32+)
 
 -   When editing channels within a zone using the radio menu:
     -   Empty channel slots will now display `Empty-XXXX` (where XXXX is the channel number).
@@ -143,19 +181,21 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 
 ## 🛠️ Fixes and Compatibility
 
--   **Fixed bugs in contact saving, call logs, address book lookups, zone editing, and SMS behavior.**
--   **No need to revert to official firmware for DMR updates anymore** (Beta 20+).
--   Visual bugs in character rendering (foreign characters, key symbols) have been fixed.
+-   Fixed bugs in contact saving, call logs, address book lookups, zone editing, and SMS behavior (various beta versions).
+-   No need to revert to official firmware for DMR updates anymore (Beta 20+).
+-   Visual bugs in character rendering (foreign characters, key symbols) have been fixed (various beta versions).
 -   Spectrum calibration no longer wipes when using Radtel tuning tools.
 -   **CPS Compatibility (Beta 32+):**
     -   As noted in Scanner Enhancements, the "Scan Return" setting in CPS 1.22 and earlier is ignored. Configure via radio.
-    *   Reading from the radio using **CPS 1.22 or earlier** may generate an error if you have assigned any of the *new, non-official* custom beta functions (like "Next Zone", "Send DTMF") to programmable keys.
-        *   **Workaround:** Temporarily unbind these custom functions from your keys before reading with older CPS versions. You can reassign them later. This limitation may be addressed in future beta releases.
--   **Radtel Bug Fixes (Beta 32+):**
-    -   Fixed an issue where the incorrect DMR Color Code (CC) was sometimes displayed on incoming signals.
-    -   Fixed an issue where the wrong DMR Color Code (CC) audio could sometimes be heard when *not* in promiscuous mode (i.e., when filtering by CC).
-    -   Fixed issues in the radio's zone channel editing menu where toggling channels could affect the wrong entry or cause duplicate entries to appear.
-    -   Fixed DMR alert tones sometimes not playing correctly when entering or exiting a call.
+    *   Reading from the radio using **CPS 1.22 or earlier** may generate an error if you have assigned any of the *new, non-official* custom beta functions (like "Next Zone", "Send DTMF", "Frequency Monitor") to programmable keys.
+        *   **Workaround:** Temporarily unbind these custom functions from your keys before reading with older CPS versions. You can reassign them later.
+-   **Radtel & Firmware Bug Fixes:**
+    -   Fixed an issue where the incorrect DMR Color Code (CC) was sometimes displayed on incoming signals (Pre-Beta 34).
+    -   Fixed an issue where the wrong DMR Color Code (CC) audio could sometimes be heard when *not* in promiscuous mode (i.e., when filtering by CC) (Pre-Beta 34).
+    -   Fixed issues in the radio's zone channel editing menu where toggling channels could affect the wrong entry or cause duplicate entries to appear (Pre-Beta 34).
+    -   Fixed DMR alert tones sometimes not playing correctly when entering or exiting a call (Pre-Beta 34).
+    -   **(Beta 34+):** Added mitigations to reduce/prevent the Radtel "silent RX" DMR bug, where the radio might be in a call but no audio is played.
+    -   **(Beta 34+):** Fixed an issue where an invalid DMR ID (sometimes returned by the DMR firmware) could cause garbled text on the DMR screen. An `INVALID!` message is now displayed instead.
 
 ---
 
@@ -163,23 +203,4 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 
 -   Scan speeds below 200ms may reduce detection sensitivity due to RFI from screen redraws.
 -   If using Radtel CPS software, switching zones may reset channel B's state (behavior might vary depending on CPS version and firmware interaction).
--   Beta 32 does *not* include the official v3.15 spectrum updates or the green LED DMR activity indicator.
-
----
-
-## List of Changed/Added Sections based on Beta 32 Update:
-
-1.  **Added Top Warning:** A new prominent warning section (`🚨 IMPORTANT BETA 32 UPDATE NOTICE...`) was added at the beginning explaining the v3.15 base, backup requirements, RX group changes, and missing official features.
-2.  **New Features - Section 5 Added:** A new section (`⚡ 5. New Hotkey Options (Beta 32+)`) was added to detail the "Next Zone" and "Send DTMF" hotkey functions, including the Green Key quick transmit for DTMF.
-3.  **Behavioral Changes - Scanner Enhancements Modified:**
-    *   Added a note clarifying that "Last CH on Scan Return" is now radio-only, ignoring CPS setting.
-    *   Added details about the new "Scanner Block List" feature (Side Key 1 usage).
-    *   Added the "Quick Exit to Last Found" feature using the Green Key.
-4.  **Behavioral Changes - Key Behavior Changes Section Added:** A new section (`⌨️ Key Behavior Changes (Beta 32+)`) was added to cover:
-    *   The change to the Green Key Long Press functionality and the requirement to rebind it.
-    *   The new behavior of the Menu key in the DMR Dial screen.
-5.  **Behavioral Changes - Zone Editing Improvements Section Added:** A new section (` ZONE Zone Editing Improvements (Beta 32+)`) was added describing the new placeholder text (`Empty-XXXX`, `No Alias`) in the zone channel editor.
-6.  **Fixes and Compatibility Modified:**
-    *   Added specific subsection `CPS Compatibility (Beta 32+)` detailing the Scan Return setting move and the key binding error/workaround with older CPS versions.
-    *   Added specific subsection `Radtel Bug Fixes (Beta 32+)` listing the fixes for incorrect CC display/play, zone channel editing bugs, and DMR alert tones.
-7.  **Notes & Known Limitations Modified:** Added a specific point reiterating that Beta 32 lacks certain official v3.15 features (spectrum, green LED).
+-   **Excluded/Missing Official Features:** Beta 34 is based on official Radtel v3.16 but intentionally excludes certain v3.16 features like the "Carrier LED" and some specific DMR logic changes due to issues found in their official implementation (see the `🚨 IMPORTANT BETA 34 UPDATE NOTICE` at the top for details). Additionally, features noted as missing in previous custom beta versions based on official v3.15 (e.g., official v3.15 spectrum updates, "green LED on DMR activity") may still not be present in Beta 34 if they were not integrated into the v3.16 base used by this beta or if they were part of the intentionally excluded logic. Always refer to specific beta release notes for the most current details.
