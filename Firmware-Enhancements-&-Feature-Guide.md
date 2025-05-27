@@ -78,6 +78,10 @@ Noise suppression logic has been refactored, and three new controls have been ad
 - **Noise Register Check (#):** When enabled, the BK4819 chip's internal noise quality check is used in addition to the Nxx threshold before opening squelch. Toggle with **Long Press Side Key 2**.
 
 **Display Layout (Beta 35+):**
+
+![spectrum_scanner](https://github.com/user-attachments/assets/ae632686-b6de-4863-88b4-90e7a7ff8f58)
+
+
 - **Top of Screen:**
     - **Step:** Current frequency step size (1.0, 2.5, 5.0, 6.25, 8.33, 10.0, 12.5, 25.0, 50.0, 100.0 kHz).
     - **Nxx:** Noise suppression threshold value.
