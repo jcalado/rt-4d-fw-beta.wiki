@@ -13,6 +13,7 @@ from struct import pack
 from serial import Serial
 from sys import argv, exit
 from PIL import Image
+import os
 
 if len(argv) != 2:
     print('Usage: %s <serial port>' % argv[0])
@@ -42,14 +43,15 @@ for y in range(64):
 size = (2*4) + 1024 + 14 + 40
 header = pack('<2sLHHL', b'BM', size, 0, 0, 54 + (2*4))
 info = pack('<IIIHHIIIIII', 40, 128, 64, 1, 1, 0, 1024, 2835, 2835, 2, 0)
-lut = pack('<II', 0xFFFFFF, 0)
+lut = pack('<II', 0xE0F6FF, 0)
 with open('screenshot.bmp', 'wb') as f:
     f.write(header + info + lut + out)
 
 # --- upscale by 4× with nearest-neighbor ---
 img = Image.open('screenshot.bmp')
 up = img.resize((128*4, 64*4), resample=Image.NEAREST)
-up.save('screenshot.bmp')
+up.save('screenshot.png')
+os.remove('screenshot.bmp')
 
 print("Saved screenshot.bmp")
 ```
