@@ -100,25 +100,19 @@ Noise suppression logic has been refactored, and three new controls have been ad
     - **Right Value:** Ending frequency of the current scan band.
 
 **Key Usage (Beta 35+):**
-- **`*` Key (Star):** Cycles through editable fields at the top of the screen (Start Frequency, Step, Nxx, Fxx, Bandwidth). The selected field will be highlighted (e.g., inverted colors, or an arrow next to the start frequency).
-- **Up/Down Keys:**
-    - When a top-screen field (Step, Nxx, Fxx, Bandwidth) is selected: Modifies the value of that field.
-    - When Start Frequency is selected (arrow next to it): Moves the entire frequency band up/down by one step size.
-- **Green Key:**
-    - Toggles "Jump Mode" on/off. When active (`J` icon visible) and Start Frequency is selected, Up/Down keys move the frequency band by 60 steps instead of one.
-- **0-9 Keys:** Directly enter digits for the Start Frequency. Editing can be initiated from any selected field.
-    - **Menu Key (during frequency entry):** Auto-completes the frequency (e.g., type `144` then `Menu` for `144.00000`).
-- **Menu Key (general):** Changes the modulation type (FM, AM, SSB).
-- **`#` Key (Hash):** Toggles between:
-    - **Monitor Mode:** Spectrum actively seeks and tunes to signals above the threshold.
-    - **Scan Mode:** Allows manual cursor movement across the spectrum using Up/Down keys (when a frequency-related field is selected) without a signal automatically taking over.
-- **Side Key 1 (Programmable):**
-    - **Short Press (in Monitor Mode):** Blocks the currently open signal. An empty vertical line will appear on the spectrum at that frequency.
-    - **Long Press:** Clears the block list.
-- **Side Key 2 (Programmable):**
-    - **Short Press (in Monitor Mode):** Skips the currently open signal (temporary, not a block). The signal may be played again if re-detected.
-    - **Long Press:** Toggles the BK4819 Noise Register check (`#` icon) on/off.
-- **PTT Key:** Exits spectrum mode and tunes the radio to the frequency currently under the cursor or last detected.
+
+| Key                         | Usage                                                                                                                                                                                                                                                                                                                                                               |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `*` (Star)                  | Cycles through editable fields at the top of the screen (Start Frequency, Step, Nxx, Fxx, Bandwidth). The selected field is highlighted (e.g., inverted colors or an arrow next to Start Frequency).                                                                                                                                                               |
+| Up/Down Arrows              | **When a top-screen field** (Step, Nxx, Fxx, Bandwidth) is selected: modifies that field’s value.<br>**When Start Frequency** is selected: moves the entire frequency band up/down by one step size.                                                                                                                                                                  |
+| Green                       | Toggles “Jump Mode” on/off. When active (J icon visible) and Start Frequency is selected, Up/Down keys move the band by **60** steps instead of one.                                                                                                                                                                                                                  |
+| `0`–`9`                     | Directly enter digits for the Start Frequency. Editing can be initiated from any selected field.                                                                                                                                                                                                                                                                   |
+| Menu                        | **During frequency entry:** auto-completes the frequency (e.g., type `144` then Menu → `144.00000`).<br>**General:** cycles through modulation types (FM, AM, SSB).                                                                                                                                                                                                     |
+| `#` (Hash)                  | Toggles between:<br>- **Monitor Mode:** spectrum actively seeks and tunes to signals above the threshold.<br>- **Scan Mode:** allows manual cursor movement across the spectrum (with Up/Down on a frequency field) without auto-tuning to signals.                                                                                                                    |
+| Side Key 1 (programmable)   | **Short press** (in Monitor Mode): blocks the currently open signal (an empty vertical line appears at that frequency).<br>**Long press:** clears the block list.                                                                                                                                                                                                  |
+| Side Key 2 (programmable)   | **Short press** (in Monitor Mode): skips the currently open signal (temporary skip; may reappear if re-detected).<br>**Long press:** toggles the BK4819 Noise Register check on/off.                                                                                                                                                                           |
+| PTT                         | Exits spectrum mode and tunes the radio to the frequency currently under the cursor or last detected.                                                                                                                                                                                                                                                              |
+
 
 ---
 
