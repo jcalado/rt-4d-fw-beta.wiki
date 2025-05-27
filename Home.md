@@ -5,7 +5,7 @@
 
 - [Firmware Enhancements & Feature Guide](https://github.com/jcalado/rt-4d-fw-beta/wiki/Firmware-Enhancements-&-Feature-Guide)
 - [RT‑4D Advanced Scanning User Guide](https://github.com/jcalado/rt-4d-fw-beta/wiki/RT%E2%80%904D-Advanced-Scanning-User-Guide)
-
+- [Taking screenshots of the display](https://github.com/jcalado/rt-4d-fw-beta/wiki/Taking-screenshots-of-the-display) **(ONLY TEST BUILDS)**
 
 ### Official RT-4D manual from Radtel
 
