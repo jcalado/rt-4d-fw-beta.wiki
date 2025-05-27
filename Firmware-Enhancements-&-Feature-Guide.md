@@ -77,7 +77,7 @@ Noise suppression logic has been refactored, and three new controls have been ad
 - **Noise Floor (Fxx):** Allows raising or lowering the baseline noise floor, which in turn affects the effective Noise Suppression Threshold.
 - **Noise Register Check (#):** When enabled, the BK4819 chip's internal noise quality check is used in addition to the Nxx threshold before opening squelch. Toggle with **Long Press Side Key 2**.
 
-**Display Layout (Beta 35+):**
+#### Display Layout (Beta 35+)
 
 ![spectrum_scanner](https://github.com/user-attachments/assets/ae632686-b6de-4863-88b4-90e7a7ff8f58)
 
@@ -99,7 +99,7 @@ Noise suppression logic has been refactored, and three new controls have been ad
     - **Middle Value:** Frequency of the last signal detected.
     - **Right Value:** Ending frequency of the current scan band.
 
-**Key Usage (Beta 35+):**
+#### Key Usage (Beta 35+)
 
 | Key                         | Usage                                                                                                                                                                                                                                                                                                                                                               |
 |-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
