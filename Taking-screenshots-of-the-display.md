@@ -51,7 +51,8 @@ img = Image.open('screenshot.bmp')
 up = img.resize((128*4, 64*4), resample=Image.NEAREST)
 up.save('screenshot.bmp')
 
-print("Saved screenshot.bmp")```
+print("Saved screenshot.bmp")
+```
 
 ## Examples (converted to png)
 ![screenshot](https://github.com/user-attachments/assets/9b795f9d-0b93-4c7c-a245-e88f4367efa2)
