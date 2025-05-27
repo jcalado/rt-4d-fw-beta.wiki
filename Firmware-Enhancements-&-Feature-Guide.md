@@ -32,7 +32,10 @@ A central location for advanced and experimental settings not found in the origi
 - **Pre-TOT Warning:** Audible alert before TOT (Time-Out Timer) expiration.
 - **Live CTCSS Scanner:** Scans live CTCSS tones on a signal.
 - **DMR Scan Speed 06 (Beta 34+):** Reintroduces configurable DMR scan speed. The official firmware often defaults to 400ms; this setting allows adjustment, potentially for faster DMR scanning if desired.
-
+- **PTT Lock (Beta 35+):** Allows disabling the PTT key. Options typically include:
+    - **Off:** PTT operates normally.
+    - **Key Lock:** PTT is disabled when the keypad is locked.
+    - **Always:** PTT is always disabled.
 ---
 
 ### 🗂️ 2. Promiscuous Mode Indicator
@@ -159,22 +162,6 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
     - **PTT Button:** Transmitting is prevented while the Frequency Monitor is active to avoid accidental cancellation.
     - **Long Press `*` Key:** Enables the key lock to prevent accidental key presses from interrupting the monitor.
 - **Data Saving:** The list of captured frequencies is saved to persistent memory (SPI flash) only when you exit the Frequency Monitor feature normally (e.g., via Menu key or Red key, not via a force exit or power cycle during operation).
-
----
-
-### ⚙️ 7. Extra 06 Menu (Beta 35+)
-
-**Access:**
-`Menu` → `Extra 06`
-
-**Purpose:**
-Provides access to specific new settings.
-
-**Key Options:**
-- **PTT Lock (Beta 35+):** Allows disabling the PTT key. Options typically include:
-    - **Off:** PTT operates normally.
-    - **Key Lock:** PTT is disabled when the keypad is locked.
-    - **Always:** PTT is always disabled.
 
 ---
 
