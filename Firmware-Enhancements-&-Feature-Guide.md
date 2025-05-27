@@ -137,22 +137,24 @@ A powerful, autonomous frequency capture tool, building upon the concept of "Fre
 Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function`.
 
 **Operation:**
-- **Exiting & Tuning:**
-    - **Menu Key:** Exits the monitor and tunes the VFO to the *last detected* frequency.
-    - **Red Key:** Exits the monitor.
-    - **Long Press Red Key:** Force exits the monitor from any screen/mode within this feature.
-- **Scanning Control:**
-    - **`*` Key:** Changes the time spent on each frequency before moving to the next (dwell time).
-    - **`#` Key:** Toggles between broad band scans: 136-174 MHz and 400-480 MHz.
-    - **Long Press `#` Key:** Selects narrower band segments for more focused scanning.
-- **Captured Frequency List:**
-    - **Green Key:** Opens the list of captured frequencies, showing a count of occurrences for each.
-        - **In List - Green Key:** Toggles the display for selected entry between frequency and detected subtone (CTCSS/DCS).
-        - **In List - Menu Key:** Selects the highlighted frequency, exits the monitor, and tunes the VFO to it.
-        - **In List - Red Key:** Exits the captured frequency list (may return to monitor or main screen depending on prior state).
-        - **In List - `*` Key:** Refreshes the list with any newly captured frequencies since it was last opened.
-        - **In List - Long Press Side Key 1:** Deletes the highlighted frequency from the captured list.
-        - **In List - Long Press Side Key 2:** Deletes *all* frequencies from the captured list.
+
+| Category                | Key / Shortcut                    | Function                                                                      |
+|-------------------------|-----------------------------------|-------------------------------------------------------------------------------|
+| Assignment              | –                                 | Settings → Key Function → assign “Frequency Monitor” to your programmable key |
+| Exiting & Tuning        | `Menu` Key                        | Exit monitor & tune VFO to last detected frequency                            |
+|                         | `Red` Key                         | Exit monitor                                                                  |
+|                         | Long-press `Red` Key              | Force-exit monitor from any screen or mode                                    |
+| Scanning Control        | `*` Key                           | Cycle dwell time (time spent on each frequency)                               |
+|                         | `#` Key                           | Toggle broad-band scan (136–174 MHz ↔ 400–480 MHz)                            |
+|                         | Long-press `#` Key                | Select narrower band segments for focused scanning                            |
+| Captured Frequency List | `Green` Key                       | Open list of captured frequencies (shows count per entry)                     |
+|                         | In List – `Green` Key             | Toggle display of selected entry between frequency & subtone (CTCSS/DCS)      |
+|                         | In List – `Menu` Key              | Select highlighted frequency, exit monitor & tune VFO to it                   |
+|                         | In List – `Red` Key               | Exit captured-frequency list                                                  |
+|                         | In List – `*` Key                 | Refresh list with any newly captured frequencies                              |
+|                         | In List – Long-press `Side Key 1` | Delete highlighted frequency from the list                                    |
+|                         | In List – Long-press `Side Key 2` | Delete all frequencies from the list                                          |
+
 - **Safeguards:**
     - **PTT Button:** Transmitting is prevented while the Frequency Monitor is active to avoid accidental cancellation.
     - **Long Press `*` Key:** Enables the key lock to prevent accidental key presses from interrupting the monitor.
