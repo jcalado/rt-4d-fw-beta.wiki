@@ -53,8 +53,10 @@ up = img.resize((128*4, 64*4), resample=Image.NEAREST)
 up.save('screenshot.png')
 os.remove('screenshot.bmp')
 
-print("Saved screenshot.bmp")
+print("Saved screenshot.png")
 ```
 
-## Examples (converted to png)
-![screenshot](https://github.com/user-attachments/assets/9b795f9d-0b93-4c7c-a245-e88f4367efa2)
+## Examples
+![screenshot](https://github.com/user-attachments/assets/28e4ae43-6a88-4f05-bc13-cbbd2560aea2)
+![screenshot](https://github.com/user-attachments/assets/3df2168b-4358-4f5b-a266-a25133b6f5d4)
+
