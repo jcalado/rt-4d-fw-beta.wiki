@@ -45,6 +45,9 @@ When promiscuous mode is enabled in DMR:
 **Original Firmware:**
 No visible indication; changes did not reflect reliably on the UI.
 
+![promiscuous](https://github.com/user-attachments/assets/3b76f982-ab45-46e6-b344-85963b6a127e)
+
+
 ---
 
 ### 📡 3. Frequency/VFO Mode Enhancements
