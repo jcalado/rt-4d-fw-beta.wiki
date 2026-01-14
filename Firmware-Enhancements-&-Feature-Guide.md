@@ -2,29 +2,40 @@
 
 This page documents new features, improvements, and behavioral changes introduced in the **custom beta firmware** compared to the official Radtel firmware. Use this as a reference to understand how to access or benefit from the latest capabilities.
 
-**This guide has been updated to include features and fixes from Beta 34.1 and Beta 35.**
+**This guide has been updated to include features and fixes up to Beta 40.**
 
 **🚨 IMPORTANT BETA 34 UPDATE NOTICE (Based on Official v3.16): 🚨**
 
 *   **PRIOR UPDATE RECOMMENDED:** Beta 34 assumes you have previously upgraded to either a custom beta firmware version Beta 32 or newer, OR official Radtel firmware v3.15 or newer. If you are coming from a firmware version *before* official Radtel v3.15 (and have not used Radtel CPS v1.22+), please refer to the Beta 32 update notice regarding initial codeplug backup and migration to the v3.15+ structure (details typically found with previous beta release notes).
-*   **v3.16 Base:** Beta 34 uses the official Radtel v3.16 firmware as its base. This means it inherits changes from v3.15 (e.g., RX Group Lists expanded to 128 contacts) and v3.16. **Failure to follow Radtel's recommended codeplug update procedure when moving to a v3.15+ base (official or beta) can lead to data corruption, especially in RX groups.** Consult Radtel's instructions for migrating your codeplug.
+*   **v3.16 Base:** Beta 34 uses the official Radtel v3.16 firmware as its base. **Failure to follow Radtel's recommended codeplug update procedure when moving to a v3.15+ base (official or beta) can lead to data corruption, especially in RX groups.** Consult Radtel's instructions for migrating your codeplug.
+*   **RX Group List Limit (Beta 40):** RX Group Lists now support a maximum of **32 IDs** per group. If a group contains more than 32 IDs, only the first 32 will be used.
 *   **Direct Flash from Beta 32+/Official 3.15+:** If you have already successfully updated to *official* Radtel v3.15/v3.16 or a custom beta firmware (Beta 32 or newer) and are using it without issues, you can flash Beta 34 directly.
 *   **Excluded Official v3.16 Features:** Beta 34 selectively incorporates features from the official v3.16 base. The following official v3.16 features are **intentionally excluded** from this beta due to issues or undesirable behavior in their official implementation:
     *   The "Carrier LED" feature (reported as buggy, e.g., latches on Tier 3 data transmissions).
     *   Certain DMR logic changes introduced in official v3.16 (these were found to make DMR scanning significantly less effective and increase latency for receiving calls).
 *   **Features from v3.15:** If you are tracking features from official v3.15, note that their inclusion in Beta 34 depends on their status in the v3.16 base and whether they were part of the excluded logic above. See "Notes & Known Limitations" for any carried-over missing features from previous official versions.
 
+**🚨 IMPORTANT BETA 38+ DMR FIRMWARE REQUIREMENT: 🚨**
+
+*   **Minimum DMR Firmware Version:** From Beta 38 onwards, the minimum supported DMR firmware version is **1.2.0.16**. Bug reports submitted for Beta 38 or newer that use older DMR firmware versions will not be addressed.
+
 ---
 
 ## 🆕 New Features
 
-### 📁 1. Extra 10 Menu
-
-**Access:**
-`Menu` → `Extra 10`
+### 📁 1. Extra Menus
 
 **Purpose:**
-A central location for advanced and experimental settings not found in the original firmware.
+Central locations for advanced and experimental settings not found in the original firmware.
+
+#### Extra 06 Menu
+**Access:** `Menu` → `Extra 06`
+
+**Key Options:**
+- **Show Zone Ch (Beta 36+):** Select whether the bottom left channel number on the main screen reflects the global channel number or the channel number within the current zone.
+
+#### Extra 10 Menu
+**Access:** `Menu` → `Extra 10`
 
 **Key Options:**
 - **TX Backlight:** Turns off the screen backlight automatically after 5 seconds of transmitting.
@@ -36,6 +47,14 @@ A central location for advanced and experimental settings not found in the origi
     - **Off:** PTT operates normally.
     - **Key Lock:** PTT is disabled when the keypad is locked.
     - **Always:** PTT is always disabled.
+
+#### Extra Menu - DMR Group Name Resolution (Beta 39+)
+**Access:** `Menu` → `Extra`
+
+**Features:**
+- **Group Name Display:** If a group ID exists in your contacts list, the group name will be displayed instead of "GID:xxxx".
+- **Unknown Caller Indication:** When a caller ID is not found in the address book, "ID not found" will be displayed.
+
 ---
 
 ### 🗂️ 2. Promiscuous Mode Indicator
@@ -67,23 +86,54 @@ No visible indication; changes did not reflect reliably on the UI.
 
 ---
 
-### 📶 4. Spectrum Scanner Revamp (Beta 35+)
+### 📞 4. DMR Dial Screen Enhancements (Beta 38+)
 
-**The spectrum analyzer has undergone a significant overhaul in Beta 35, offering more granular control and information. The previous "Spectrum Scanner Improvements" section has been replaced by this new information.**
+**Access:**
+Press the **Green Key** to open the DMR dial screen for manual TG/PC entry.
+
+**New Features:**
+
+#### STICKY Mode
+Allows you to temporarily set a dialed ID as the default contact for PTT transmissions without permanently changing your channel configuration.
+
+**Usage:**
+1. Enter a TG or PC ID on the dial screen.
+2. Press `*` to activate STICKY mode.
+3. A small inverted **S** will appear on the bottom right of the screen.
+4. The entered ID will now be used as the default contact when pressing PTT on the main screen.
+5. Press `*` again to deactivate STICKY mode and restore the original default contact functionality.
+
+#### Save Contact
+While on the DMR dial screen, press **Side Key 2** to save the currently entered ID as a new contact in your address book.
+
+---
+
+### 📶 5. Spectrum Scanner Revamp (Beta 36+)
+
+**The spectrum analyzer has undergone a significant overhaul in Beta 36, introducing a multi-screen interface and new scanning capabilities.**
 
 **Purpose:**
 A visual tool for scanning a frequency range and identifying active signals.
 
-**New Squelch Controls (Beta 35+):**
-Noise suppression logic has been refactored, and three new controls have been added for finer squelch adjustment:
+#### Multi-Screen Navigation (Beta 36+)
+
+The spectrum analyzer now features multiple screens accessible via the **Menu** key. Press Menu to cycle through:
+
+1. **Spectrum Display** - The main scanning view with visual spectrum
+2. **Scan Settings** - Configuration options for range scanning and capture
+3. **Capture List** - List of detected frequencies (up to 256 entries, shared with Frequency Monitor)
+4. **Blocked List** - List of blocked frequencies
+
+#### Squelch Controls
+
+Noise suppression logic has been refactored with three controls for finer squelch adjustment:
 - **Noise Suppression Threshold (Nxx):** Sets the signal strength required to open squelch. Represented by sliders on each side of the spectrum display.
 - **Noise Floor (Fxx):** Allows raising or lowering the baseline noise floor, which in turn affects the effective Noise Suppression Threshold.
 - **Noise Register Check (#):** When enabled, the BK4819 chip's internal noise quality check is used in addition to the Nxx threshold before opening squelch. Toggle with **Long Press Side Key 2**.
 
-#### Display Layout (Beta 35+)
+#### Display Layout
 
 ![spectrum_scanner](https://github.com/user-attachments/assets/ae632686-b6de-4863-88b4-90e7a7ff8f58)
-
 
 - **Top of Screen:**
     - **Step:** Current frequency step size (1.0, 2.5, 5.0, 6.25, 8.33, 10.0, 12.5, 25.0, 50.0, 100.0 kHz).
@@ -102,24 +152,57 @@ Noise suppression logic has been refactored, and three new controls have been ad
     - **Middle Value:** Frequency of the last signal detected.
     - **Right Value:** Ending frequency of the current scan band.
 
-#### Key Usage (Beta 35+)
+#### Scan Settings Screen (Beta 36+)
 
-| Key                         | Usage                                                                                                                                                                                                                                                                                                                                                               |
-|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `*` (Star)                  | Cycles through editable fields at the top of the screen (Start Frequency, Step, Nxx, Fxx, Bandwidth). The selected field is highlighted (e.g., inverted colors or an arrow next to Start Frequency).                                                                                                                                                               |
-| Up/Down Arrows              | **When a top-screen field** (Step, Nxx, Fxx, Bandwidth) is selected: modifies that field’s value.<br>**When Start Frequency** is selected: moves the entire frequency band up/down by one step size.                                                                                                                                                                  |
-| Green                       | Toggles “Jump Mode” on/off. When active (J icon visible) and Start Frequency is selected, Up/Down keys move the band by **60** steps instead of one.                                                                                                                                                                                                                  |
-| `0`–`9`                     | Directly enter digits for the Start Frequency. Editing can be initiated from any selected field.                                                                                                                                                                                                                                                                   |
-| Menu                        | **During frequency entry:** auto-completes the frequency (e.g., type `144` then Menu → `144.00000`).<br>**General:** cycles through modulation types (FM, AM, SSB).                                                                                                                                                                                                     |
-| `#` (Hash)                  | Toggles between:<br>- **Monitor Mode:** spectrum actively seeks and tunes to signals above the threshold.<br>- **Scan Mode:** allows manual cursor movement across the spectrum (with Up/Down on a frequency field) without auto-tuning to signals.                                                                                                                    |
-| Side Key 1 (programmable)   | **Short press** (in Monitor Mode): blocks the currently open signal (an empty vertical line appears at that frequency).<br>**Long press:** clears the block list.                                                                                                                                                                                                  |
-| Side Key 2 (programmable)   | **Short press** (in Monitor Mode): skips the currently open signal (temporary skip; may reappear if re-detected).<br>**Long press:** toggles the BK4819 Noise Register check on/off.                                                                                                                                                                           |
-| PTT                         | Exits spectrum mode and tunes the radio to the frequency currently under the cursor or last detected.                                                                                                                                                                                                                                                              |
+Press **Up/Down** to select options, **Green** to activate:
 
+| Option | Description |
+|--------|-------------|
+| **Start range scan** | Enables scanning a wider frequency range than fits on the screen. Configure the range using the "From:" and "To:" options below. |
+| **From:** | Starting frequency for range scan. Enter digits 0-9, press Menu to auto-complete (e.g., `144` → `144.000`). |
+| **To:** | Ending frequency for range scan. Enter digits 0-9, press Menu to auto-complete. |
+| **Capture** | When ON, detected frequencies are added to the Capture List. |
+| **Replay** | When OFF, detected frequencies are skipped (provides an audible cue when a range has been "fully" scanned). Only meaningful when Capture is ON; when Capture is OFF, Replay is always ON. |
+| **Max dwell** | Sets maximum time squelch remains open on a signal. Set to INF for no limit. |
+| **Min dwell** | Sets minimum time a signal must play before it is captured. Set to NONE to capture immediately. |
+
+#### Capture List & Blocked List (Beta 36+)
+
+Both lists share similar key usage:
+
+| Key | Function |
+|-----|----------|
+| **Green** | Toggle display between frequency and subtone details (Capture List only; Blocked List has no subtone info) |
+| **Long Menu** | Go to VFO mode at the selected frequency |
+| **Long Side 1** | Delete the selected frequency |
+| **Long Side 2** | Delete all frequencies (requires longer press than normal) |
+| **Red** | Exit back to the main spectrum screen |
+
+**Note:** The Capture List storage has been increased to 256 entries and is shared with the Frequency Monitor feature.
+
+#### Key Usage - Spectrum Display
+
+| Key | Usage |
+|-----|-------|
+| `*` (Star) | Cycles through editable fields (Step, Nxx, Fxx, Bandwidth, **Modulation**). |
+| Up/Down Arrows | Modifies the selected field's value. When Start Frequency is selected, moves the band up/down. |
+| Green | Toggles "Jump Mode" on/off. When active (J icon), Up/Down moves the band by **60** steps. |
+| `0`–`9` | Directly enter digits for the Start Frequency. |
+| Menu | Cycles between screens (Spectrum, Scan Settings, Capture List, Blocked List). During frequency entry, auto-completes the frequency. |
+| `#` (Hash) | Toggles Monitor Mode / Scan Mode. |
+| Side Key 1 | **Short press:** Block current signal. **Long press:** Clear block list. |
+| Side Key 2 | **Short press (in Scan Mode):** Open squelch on selected frequency. **Long press:** Toggle Noise Register check. |
+| Red (in Range Scan) | Exit Range Scan mode and return to traditional monitor mode. |
+| PTT | Exit spectrum mode and tune to the last detected frequency. |
+
+#### Beta 37 Spectrum Improvements
+
+- Spectrum no longer renders columns for non-existing frequencies when the scan range doesn't align to the screen width (121 steps).
+- DCS subtones are now correctly displayed when captured with the spectrum or frequency monitor.
 
 ---
 
-### ⚡ 5. New Programmable Key Functions (Beta 32+)
+### ⚡ 6. New Programmable Key Functions (Beta 32+)
 
 **Purpose:**
 Assign new functions to programmable keys via the radio menu (`Settings` -> `Key Function`) or CPS.
@@ -131,7 +214,7 @@ Assign new functions to programmable keys via the radio menu (`Settings` -> `Key
 
 ---
 
-### 📡 6. Frequency Monitor (Beta 34+)
+### 📡 7. Frequency Monitor (Beta 34+)
 
 **Purpose:**
 A powerful, autonomous frequency capture tool, building upon the concept of "Frequency Detect." Assign "Frequency Monitor" to a programmable key to use it.
@@ -193,6 +276,7 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
 - **Send Failure Behavior (Beta 35+):** If sending an SMS fails, the radio no longer exits to the main screen.
 - **Valid ID Check (Beta 35+):** The firmware now checks if the sending ID is valid before attempting to send an SMS.
 - **Save Bug Fix (Beta 35+):** Resolved an issue related to saving SMS messages.
+- **Group SMS Fix (Beta 40):** Fixed a bug with receiving group SMS messages.
 
 ---
 
@@ -211,6 +295,7 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
     -   **Clear Block List:** Long press **Side Key 1** while scanning to clear all blocked entries.
     -   **Auto Clear:** The block list is automatically cleared when you exit the scanner.
 -   **Quick Exit to Last Found (Beta 32+):** Press the **Green Key** while scanning to immediately exit the scanner and tune to the last active frequency/channel found.
+-   **Key Lock Fix (Beta 40):** Fixed a bug where the scanner could be interrupted by pressing a key when the key lock was in effect.
 
 ---
 
@@ -221,6 +306,19 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
 -   **Menu Key in DMR Dial:** When on the DMR Dial screen (manual TG/PC entry), pressing the **Menu key** now acts as a quick confirmation/initiation key, similar to pressing PTT, without needing to reach for the PTT button.
 -   **PTT Behavior Outside Main Screen (Beta 34+):** Improved handling of the PTT key when used outside the main operating screen (e.g., in menus). It now more consistently respects the "Main PTT TX" and "Secondary PTT" settings configured in the CPS/radio menu for transmit VFO selection.
 -   **Red Key Long Press (Dial/DTMF Screens) (Beta 35+):** In the manual frequency dial screen or the DTMF entry screen, a long press of the **Red Key** will now erase the entire input field, rather than just the last digit (which is the behavior of a short press).
+-   **Red Key Long Press (Any Menu) (Beta 37+):** Long press the **Red Key** to exit directly to the main screen from any menu, regardless of depth.
+-   **Red LED DMR TX Indicator (Beta 37+):** The red LED now provides visual feedback during DMR transmissions:
+    -   **Blinks** when attempting to contact a DMR repeater.
+    -   **Stays solid** if a connection is made while PTT is still held.
+    -   **Turns off** when PTT is released or if the connection to the repeater failed.
+
+---
+
+### 🔆 LCD Contrast (Beta 37+)
+
+-   **Real-time Preview:** The LCD contrast now updates in real-time when scrolling through values in `Basic Set` → `LCD Contrast`.
+-   **Automatic Restore:** Cancelling the change, pressing PTT, or allowing the exit timer to expire will restore the contrast to its original setting.
+-   **No Reboot Required:** A reboot is no longer required for contrast changes to take effect.
 
 ---
 
@@ -251,6 +349,14 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
     -   **(Beta 34+):** Fixed an issue where an invalid DMR ID (sometimes returned by the DMR firmware) could cause garbled text on the DMR screen. An `INVALID!` message is now displayed instead.
     -   **(Beta 34.1 Fix):** The screen is now properly cleared after entering the boot password.
     -   **(Beta 34.1 Fix):** Corrected an original Radtel firmware bug where the scanner, when initiated in VFO mode, might not correctly adhere to the selected scan range (e.g., scanning outside `Settings` -> `Scan Range`).
+    -   **(Beta 36):** Fixed a clear screen bug when changing SMS format.
+    -   **(Beta 36):** Fixed a bug with analogue scrambling.
+    -   **(Beta 37):** Fixed incorrect display of DCS subtones when captured with the spectrum or frequency monitor.
+    -   **(Beta 40):** Fixed a bug where the TX LED could stay on after a very short transmission.
+    -   **(Beta 40):** Fixed a bug with receiving group SMS messages.
+
+-   **Removed Features:**
+    -   **(Beta 38):** The "Instructions" option in `Basic Set` has been removed.
 
 ---
 
@@ -258,7 +364,8 @@ Assign "Frequency Monitor" to a programmable key via `Settings` -> `Key Function
 
 -   Scan speeds below 200ms may reduce detection sensitivity due to RFI from screen redraws.
 -   If using Radtel CPS software, switching zones may reset channel B's state (behavior might vary depending on CPS version and firmware interaction).
--   **Excluded/Missing Official Features:** Beta 34 is based on official Radtel v3.16 but intentionally excludes certain v3.16 features like the "Carrier LED" and some specific DMR logic changes due to issues found in their official implementation (see the `🚨 IMPORTANT BETA 34 UPDATE NOTICE` at the top for details). Additionally, features noted as missing in previous custom beta versions based on official v3.15 (e.g., official v3.15 spectrum updates, "green LED on DMR activity") may still not be present in Beta 34/35 if they were not integrated into the v3.16 base used by this beta or if they were part of the intentionally excluded logic. Always refer to specific beta release notes for the most current details.
+-   **Excluded/Missing Official Features:** The custom beta firmware is based on official Radtel v3.16 but intentionally excludes certain v3.16 features like the "Carrier LED" and some specific DMR logic changes due to issues found in their official implementation (see the `🚨 IMPORTANT BETA 34 UPDATE NOTICE` at the top for details). Additionally, features noted as missing in previous custom beta versions based on official v3.15 (e.g., official v3.15 spectrum updates, "green LED on DMR activity") may still not be present if they were not integrated into the v3.16 base or if they were part of the intentionally excluded logic. Always refer to specific beta release notes for the most current details.
 -   **Beta 34.1 Version Identification:** There is no visual indicator in the radio's UI to distinguish between Beta 34 and Beta 34.1. Functionality and fixes are the primary differentiators.
+-   **RX Group List Limit (Beta 40):** Due to the group SMS bug fix in Beta 40, RX Group Lists are now limited to 32 IDs per group. If your groups contain more than 32 IDs, only the first 32 will be active.
 
 ---
