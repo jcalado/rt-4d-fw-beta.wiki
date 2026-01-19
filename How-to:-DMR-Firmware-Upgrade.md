@@ -2,7 +2,7 @@
 
 1. Select the DMR firmware upgrade file, and set the COM port
 2. Click the `burn` button
-3. **Press and hold** the `menu` key on the radio to start the update
+3. **Press and hold** the `menu` key on the radio and turn it on while holding the key to start the update
 
 ### Is my radio in DMR upgrade mode?
 
