@@ -117,7 +117,7 @@ This page documents new features, improvements, and behavioral changes introduce
 | Key | Short Press | Long Press |
 |-----|-------------|------------|
 | `*` | Cycle editable fields (Step, Nxx, Fxx, Bandwidth, Modulation) | - |
-| Up/Down | Modify selected field value /  | Scroll the arrow under the spectrum |
+| Up/Down | Modify selected field value | Scroll the arrow under the spectrum |
 | `0`-`9` | Enter start frequency | - |
 | Menu | Cycle screens (Spectrum → Scan Settings → Capture List → Blocked List) | - |
 | Green | Toggle Jump Mode (60-step band movement) | - |
