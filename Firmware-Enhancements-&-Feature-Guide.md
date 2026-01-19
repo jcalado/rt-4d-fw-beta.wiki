@@ -123,8 +123,8 @@ This page documents new features, improvements, and behavioral changes introduce
 | Green | Toggle Jump Mode (60-step band movement) | - |
 | `#` | Toggle Monitor/Scan mode | - |
 | Side 1 | Block signal | Clear all blocks |
-| Side 2 | Open squelch on selected | Toggle noise register |
-| Red | Exit Range Scan mode | - |
+| Side 2 | Open squelch on selected frequency | Toggle noise register |
+| Red | Stop Range Scan when active, otherwise exit spectrum | - |
 | PTT | Exit and tune to detected frequency | - |
 
 #### Scan settings screen
