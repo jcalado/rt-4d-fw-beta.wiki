@@ -1,6 +1,12 @@
 # ONLY for experimental/test builds
 On experimental/test builds you can use the following script to get back an upscaled "screenshot" from the radio.
 
+## Option A - App
+
+[https://github.com/jcalado/radshot](https://github.com/jcalado/radshot)
+
+## Option B - Code
+
 ## Requirements
 - pyserial
 - pillow
