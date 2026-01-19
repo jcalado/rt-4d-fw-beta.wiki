@@ -93,21 +93,23 @@ This page documents new features, improvements, and behavioral changes introduce
 |-----|-------------|------------|
 | Green | Open DMR dial screen | Programmable function |
 | Red | Back / Cancel | Exit to main screen from any menu (Beta 37+) |
-| Menu | Enter menu | - |
-| `*` | - | Key lock |
-| `#` | - | - |
+| Menu | Enter menu | Goes to the DMR call log |
+| `*` | Changes channel display in Channel and Frequency mode | Key lock |
+| `#` | Changes channel mode | Change TX frequency of the current area |
 | Side 1 | Programmable function | Programmable function |
 | Side 2 | Programmable function | Programmable function |
 
 ### DMR Dial Screen (Beta 38+)
 
-| Key | Function |
-|-----|----------|
-| `0`-`9` | Enter TG/PC ID |
-| `*` | Toggle STICKY mode |
-| Menu | Confirm/initiate call |
-| Side 2 | Save entered ID as contact |
-| Red | Exit (short), Clear all (long) |
+| Key | Short Press | Long Press |
+|-----|-------------|------------|
+| `0`-`9` | Enter TG/PC ID | - |
+| `*` | Toggle STICKY mode | - |
+| `#` | When Private ID, toggles remote action | - |
+| Menu | Confirm/initiate quick call | - |
+| Side 2 | Save entered ID as contact | - |
+| Red | Exit | Clear all digits | - |
+| Green | Selected Private/Group/All call | Invokes remote action to private ID |
 
 ### Spectrum Scanner
 
