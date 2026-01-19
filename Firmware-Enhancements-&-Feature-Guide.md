@@ -113,18 +113,49 @@ This page documents new features, improvements, and behavioral changes introduce
 
 ### Spectrum Scanner
 
-| Key | Function |
-|-----|----------|
-| `*` | Cycle editable fields (Step, Nxx, Fxx, Bandwidth, Modulation) |
-| Up/Down | Modify selected field value |
-| `0`-`9` | Enter start frequency |
-| Menu | Cycle screens (Spectrum → Scan Settings → Capture List → Blocked List) |
-| Green | Toggle Jump Mode (60-step band movement) |
-| `#` | Toggle Monitor/Scan mode |
-| Side 1 | Block signal (short), Clear blocks (long) |
-| Side 2 | Open squelch on selected (short), Toggle noise register (long) |
-| Red | Exit Range Scan mode |
-| PTT | Exit and tune to detected frequency |
+#### Spectrum screen
+| Key | Short Press | Long Press |
+|-----|-------------|------------|
+| `*` | Cycle editable fields (Step, Nxx, Fxx, Bandwidth, Modulation) | - |
+| Up/Down | Modify selected field value /  | Scroll the arrow under the spectrum |
+| `0`-`9` | Enter start frequency | - |
+| Menu | Cycle screens (Spectrum → Scan Settings → Capture List → Blocked List) | - |
+| Green | Toggle Jump Mode (60-step band movement) | - |
+| `#` | Toggle Monitor/Scan mode | - |
+| Side 1 | Block signal | Clear all blocks |
+| Side 2 | Open squelch on selected | Toggle noise register |
+| Red | Exit Range Scan mode | - |
+| PTT | Exit and tune to detected frequency | - |
+
+#### Scan settings screen
+| Key | Short press |
+|-----|-------------|
+| Menu | Go to capture list |
+| Green | Activate / cycle through options |
+| Up/Dn | Select setting |
+| Red | Return to spectrum / Cancel during frequency edit |
+| `0`-`9` | Edit start/end frequencies in respective setting |
+
+#### Capture list screen
+| Key | Short press | Long Press |
+|-----|-------------|------------|
+| Menu | Go to block list | - |
+| Green | Toggle display of frequency vs CTCSS/DCS | - |
+| Up/Dn | Navigate list | Scroll list |
+| Red | Return to spectrum | - |
+| `*` | Refresh list | - |
+| Side 1 | - | Delete current entry |
+| Side 2 | - | Delete all entries |
+
+#### Block list screen
+| Key | Short press | Long Press |
+|-----|-------------|------------|
+| Menu | Return to spectrum | - |
+| Up/Dn | Navigate list | Scroll list |
+| Red | Return to spectrum | - |
+| `*` | Refresh list | - |
+| Side 1 | - | Delete current entry |
+| Side 2 | - | Delete all entries |
 
 ### Frequency Monitor
 
