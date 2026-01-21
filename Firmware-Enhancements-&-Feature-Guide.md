@@ -159,29 +159,30 @@ This page documents new features, improvements, and behavioral changes introduce
 
 ### Frequency Monitor
 
-| Key | Function |
-|-----|----------|
-| `*` | Cycle dwell time (long: key lock) |
-| `#` | Toggle broad-band scan (long: select band segments) |
-| Green | Open capture list |
-| Menu | Exit and tune to last frequency |
-| Red | Exit (long: force exit) |
+| Key | Short press | Long Press |
+|-----|-------------|------------|
+| `*` | Cycle dwell time | Key lock |
+| `#` | Toggle broad-band scan (long: select band segments) | - |
+| Green | Open capture list | - |
+| Menu | Exit and tune to last frequency | - |
+| Red | Exit | Force exit |
 
-### Capture/Blocked Lists
-
-| Key | Function |
-|-----|----------|
-| Green | Toggle frequency/subtone display |
-| Menu (long) | Go to VFO at selected frequency |
-| Side 1 (long) | Delete selected entry |
-| Side 2 (long) | Delete all entries |
-| Red | Exit list |
+#### Capture list screen
+| Key | Short press | Long Press |
+|-----|-------------|------------|
+| Menu | Go to block list | - |
+| Green | Toggle display of frequency vs CTCSS/DCS | - |
+| Up/Dn | Navigate list | Scroll list |
+| Red | Return to spectrum | - |
+| `*` | Refresh list | - |
+| Side 1 | - | Delete current entry |
+| Side 2 | - | Delete all entries |
 
 ### Scanner
 
-| Key | Function |
-|-----|----------|
-| Side 1 | Block channel (short), Clear blocks (long) |
+| Key | Short press | Long Press |
+|-----|-------------|------------|
+| Side 1 | Block channel | Clear blocks |
 | Green | Exit and tune to last found |
 | Up/Down | Skip current |
 
