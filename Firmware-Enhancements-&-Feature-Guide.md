@@ -190,37 +190,29 @@ This page documents new features, improvements, and behavioral changes introduce
 
 ## New Features
 
-### 📁 1. Extra Menus
+### 📁 1. Extra Menu
 
 **Purpose:**
-Central locations for advanced and experimental settings not found in the original firmware.
+Central locations for advanced and experimental settings.
 
 #### Extra 06 Menu
-**Access:** `Menu` → `Extra 06`
-
-**Key Options:**
-- **Show Zone Ch (Beta 36+):** Select whether the bottom left channel number on the main screen reflects the global channel number or the channel number within the current zone.
-
-#### Extra 10 Menu
-**Access:** `Menu` → `Extra 10`
+**Access:** `Menu` → `Extra 09`
 
 **Key Options:**
 - **TX Backlight:** Turns off the screen backlight automatically after 5 seconds of transmitting.
 - **Voltage Show:** Displays battery voltage numerically instead of using a graphical meter.
+- **Live CTCSS Scanner:** Scans live CTCSS and DCS tones on a received signal.
+- **Sub Tone PTT:** Pressing the Green key in the "DTMF Select" will transmit the highlighted DTMF string.
 - **Pre-TOT Warning:** Audible alert before TOT (Time-Out Timer) expiration.
-- **Live CTCSS Scanner:** Scans live CTCSS tones on a signal.
-- **DMR Scan Speed 06 (Beta 34+):** Reintroduces configurable DMR scan speed. The official firmware often defaults to 400ms; this setting allows adjustment, potentially for faster DMR scanning if desired.
-- **PTT Lock (Beta 35+):** Allows disabling the PTT key. Options typically include:
+- **DMR Scan Speed:** Selectable DMR scan speed from 500ms to 1000ms. The lower the speed, the higher chances signals are missed.
+- **PTT Lock:** Allows disabling the PTT key. Options typically include:
     - **Off:** PTT operates normally.
     - **Key Lock:** PTT is disabled when the keypad is locked.
     - **Always:** PTT is always disabled.
-
-#### Extra Menu - DMR Group Name Resolution (Beta 39+)
-**Access:** `Menu` → `Extra`
-
-**Features:**
-- **Group Name Display:** If a group ID exists in your contacts list, the group name will be displayed instead of "GID:xxxx".
-- **Unknown Caller Indication:** When a caller ID is not found in the address book, "ID not found" will be displayed.
+- **Show Zone Ch:** Select whether the bottom left channel number on the main screen reflects the global channel number or the channel number within the current zone.
+- **Talker Alias:** DMR FW 1.2.0.27 introduced Talker Alias support. Enable this to see incoming Talker Alias during an RX call.
+#### Extra 10 Menu
+**Access:** `Menu` → `Extra 10`
 
 ---
 
@@ -231,9 +223,6 @@ When promiscuous mode is enabled in DMR:
 - A small `P` icon appears at the bottom of the screen.
 - Toggling promiscuous mode updates the display immediately.
 
-**Original Firmware:**
-No visible indication; changes did not reflect reliably on the UI.
-
 ![prom_indicator](https://github.com/user-attachments/assets/2c59cdcf-8929-4f7f-9376-c67196fa7696)
 
 ---
@@ -241,8 +230,8 @@ No visible indication; changes did not reflect reliably on the UI.
 ### 📡 3. Frequency/VFO Mode Enhancements
 
 **New Behaviors:**
-- Frequency offset is now preserved when tuning by keys or scanning.
-- Modulation type (FM/AM) is retained.
+- TX frequency offset is now preserved when tuning by keys or scanning.
+- Modulation type (FM/AM/SSB) is retained.
 - You can now enter a full frequency or channel number by key input (e.g., typing `33` jumps to `0033`).
 - Red key deletes the last entered digit while editing frequency. (See also "Key Behavior Changes" for Beta 35+ enhancements).
 
@@ -251,22 +240,28 @@ No visible indication; changes did not reflect reliably on the UI.
 
 ---
 
-### 📞 4. DMR Dial Screen Enhancements (Beta 38+)
+### 📞 4. DMR Dial Screen Enhancements
 
 **Access:**
 Press the **Green Key** to open the DMR dial screen for manual TG/PC entry.
 
-**New Features:**
+**Features:**
+
+#### Quick dial
+Pressing the Green key will dial the entered ID briefly without the need to press and hold PTT. This allows for a quick and easy key-up of a new TG, without worrying to fat-finger hold PTT for too long.
+
+#### Remote features
+When the ID type is Private, you can use several remote features on that ID. Press the **# key** to select the desired remote feature. Then long press the **Green Key** to activate it.
 
 #### STICKY Mode
-Allows you to temporarily set a dialed ID as the default contact for PTT transmissions without permanently changing your channel configuration.
+Allows you to temporarily set the dial ID as the default contact for PTT transmissions without permanently changing your channel configuration.
 
 **Usage:**
 1. Enter a TG or PC ID on the dial screen.
 2. Press `*` to activate STICKY mode.
 3. A small inverted **S** will appear on the bottom right of the screen.
-4. The entered ID will now be used as the default contact when pressing PTT on the main screen.
-5. Press `*` again to deactivate STICKY mode and restore the original default contact functionality.
+4. The entered ID will now be used as the default contact when transmitting DMR.
+5. Press `*` again in this screen to deactivate STICKY mode and restore the original default contact functionality.
 
 #### Save Contact
 While on the DMR dial screen, press **Side Key 2** to save the currently entered ID as a new contact in your address book.
