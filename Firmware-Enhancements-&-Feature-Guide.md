@@ -268,14 +268,14 @@ While on the DMR dial screen, press **Side Key 2** to save the currently entered
 
 ---
 
-### 📶 5. Spectrum Scanner Revamp (Beta 36+)
+### 📶 5. Spectrum Scanner Revamp
 
-**The spectrum analyzer has undergone a significant overhaul in Beta 36, introducing a multi-screen interface and new scanning capabilities.**
+**The spectrum analyzer introduces a multi-screen interface and new scanning capabilities.**
 
 **Purpose:**
 A visual tool for scanning a frequency range and identifying active signals.
 
-#### Multi-Screen Navigation (Beta 36+)
+#### Multi-Screen Navigation
 
 The spectrum analyzer now features multiple screens accessible via the **Menu** key. Press Menu to cycle through:
 
@@ -312,7 +312,7 @@ Noise suppression logic has been refactored with three controls for finer squelc
     - **Middle Value:** Frequency of the last signal detected.
     - **Right Value:** Ending frequency of the current scan band.
 
-#### Scan Settings Screen (Beta 36+)
+#### Scan Settings Screen
 
 Press **Up/Down** to select options, **Green** to activate:
 
@@ -326,7 +326,7 @@ Press **Up/Down** to select options, **Green** to activate:
 | **Max dwell** | Sets maximum time squelch remains open on a signal. Set to INF for no limit. |
 | **Min dwell** | Sets minimum time a signal must play before it is captured. Set to NONE to capture immediately. |
 
-#### Capture List & Blocked List (Beta 36+)
+#### Capture List & Blocked List
 
 Both lists share similar key usage:
 
@@ -338,7 +338,7 @@ Both lists share similar key usage:
 | **Long Side 2** | Delete all frequencies (requires longer press than normal) |
 | **Red** | Exit back to the main spectrum screen |
 
-**Note:** The Capture List storage has been increased to 256 entries and is shared with the Frequency Monitor feature.
+**Note:** The Capture List storage supports up to 256 entries and is shared with the Frequency Monitor feature. The Blocked List supports up to 508 entries.
 
 #### Key Usage - Spectrum Display
 
@@ -355,26 +355,9 @@ Both lists share similar key usage:
 | Red (in Range Scan) | Exit Range Scan mode and return to traditional monitor mode. |
 | PTT | Exit spectrum mode and tune to the last detected frequency. |
 
-#### Beta 37 Spectrum Improvements
-
-- Spectrum no longer renders columns for non-existing frequencies when the scan range doesn't align to the screen width (121 steps).
-- DCS subtones are now correctly displayed when captured with the spectrum or frequency monitor.
-
 ---
 
-### ⚡ 6. New Programmable Key Functions (Beta 32+)
-
-**Purpose:**
-Assign new functions to programmable keys via the radio menu (`Settings` → `Key Function`) or CPS.
-
-**New Options:**
-- **Next Zone:** Activates the next programmed zone that contains channels. Useful for quickly cycling through zones.
-- **Send DTMF:** Opens the "DTMF Select" menu, allowing you to choose one of the 16 pre-programmed DTMF strings for transmission.
-    - **Quick Transmit:** While in the "DTMF Select" menu, press the **Green Key** to immediately transmit the highlighted DTMF string.
-
----
-
-### 📡 7. Frequency Monitor (Beta 34+)
+### 📡 6. Frequency Monitor
 
 **Purpose:**
 A powerful, autonomous frequency capture tool, building upon the concept of "Frequency Detect." Assign "Frequency Monitor" to a programmable key to use it.
@@ -382,29 +365,11 @@ A powerful, autonomous frequency capture tool, building upon the concept of "Fre
 **Access:**
 Assign "Frequency Monitor" to a programmable key via `Settings` → `Key Function`.
 
-**Operation:**
+**Safeguards:**
+  - **PTT Button:** Transmitting is prevented while the Frequency Monitor is active to avoid accidental cancellation.
+  - **Long Press `*` Key:** Enables the key lock to prevent accidental key presses from interrupting the monitor.
 
-| Category                | Key / Shortcut                    | Function                                                                      |
-|-------------------------|-----------------------------------|-------------------------------------------------------------------------------|
-| Assignment              | –                                 | Settings → Key Function → assign “Frequency Monitor” to your programmable key |
-| Exiting & Tuning        | `Menu` Key                        | Exit monitor & tune VFO to last detected frequency                            |
-|                         | `Red` Key                         | Exit monitor                                                                  |
-|                         | Long-press `Red` Key              | Force-exit monitor from any screen or mode                                    |
-| Scanning Control        | `*` Key                           | Cycle dwell time (time spent on each frequency)                               |
-|                         | `#` Key                           | Toggle broad-band scan (136–174 MHz ↔ 400–480 MHz)                            |
-|                         | Long-press `#` Key                | Select narrower band segments for focused scanning                            |
-| Captured Frequency List | `Green` Key                       | Open list of captured frequencies (shows count per entry)                     |
-|                         | In List – `Green` Key             | Toggle display of selected entry between frequency & subtone (CTCSS/DCS)      |
-|                         | In List – `Menu` Key              | Select highlighted frequency, exit monitor & tune VFO to it                   |
-|                         | In List – `Red` Key               | Exit captured-frequency list                                                  |
-|                         | In List – `*` Key                 | Refresh list with any newly captured frequencies                              |
-|                         | In List – Long-press `Side Key 1` | Delete highlighted frequency from the list                                    |
-|                         | In List – Long-press `Side Key 2` | Delete all frequencies from the list                                          |
-
-- **Safeguards:**
-    - **PTT Button:** Transmitting is prevented while the Frequency Monitor is active to avoid accidental cancellation.
-    - **Long Press `*` Key:** Enables the key lock to prevent accidental key presses from interrupting the monitor.
-- **Data Saving:** The list of captured frequencies is saved to persistent memory (SPI flash) only when you exit the Frequency Monitor feature normally (e.g., via Menu key or Red key, not via a force exit or power cycle during operation).
+**Data Saving:** The list of captured frequencies is saved to persistent memory (SPI flash) only when you exit the Frequency Monitor feature normally (e.g., via Menu key or Red key, not via a force exit or power cycle during operation).
 
 ---
 
